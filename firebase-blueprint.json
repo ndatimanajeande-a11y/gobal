@@ -1,0 +1,255 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server-provisioned marker document granting admin privileges.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the admin." }
+      },
+      "required": ["userId"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account metadata and PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Verified international scholarship, university, internship, fellowship, job, or development program.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "provider": { "type": "string" },
+        "category": { "type": "string", "enum": ["SCHOLARSHIP", "UNIVERSITY", "INTERNSHIP", "FELLOWSHIP", "JOB", "DEVELOPMENT"] },
+        "studyLevel": { "type": "string", "enum": ["UNDERGRADUATE", "MASTERS", "PHD", "POSTDOC", "PROFESSIONAL"] },
+        "fundingType": { "type": "string", "enum": ["FULL", "PARTIAL", "TUITION_ONLY", "STIPEND_ONLY", "UNSPECIFIED"] },
+        "fundingCoverage": { "type": "string" },
+        "country": { "type": "string" },
+        "eligibleCountries": { "type": "string" },
+        "fieldOfStudy": { "type": "string" },
+        "summary": { "type": "string" },
+        "eligibilityCriteria": { "type": "string" },
+        "requiredDocuments": { "type": "string" },
+        "deadlineIso": { "type": "string" },
+        "deadlineNote": { "type": "string" },
+        "cycleOpen": { "type": "boolean" },
+        "officialUrl": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["VERIFIED", "NEEDS_REVIEW", "UNVERIFIED"] },
+        "lastVerifiedDate": { "type": "string" },
+        "verificationNotes": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "provider", "category", "studyLevel", "fundingType", "fundingCoverage",
+        "country", "eligibleCountries", "fieldOfStudy", "summary", "eligibilityCriteria",
+        "requiredDocuments", "deadlineNote", "cycleOpen", "officialUrl",
+        "verificationStatus", "lastVerifiedDate", "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Student academic, language, leadership, and financial profile for AI matching.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nationality": { "type": "string" },
+        "countryOfResidence": { "type": "string" },
+        "age": { "type": "integer" },
+        "currentEducationLevel": { "type": "string" },
+        "targetStudyLevel": { "type": "string", "enum": ["UNDERGRADUATE", "MASTERS", "PHD", "POSTDOC", "PROFESSIONAL"] },
+        "highestQualification": { "type": "string" },
+        "institutionName": { "type": "string" },
+        "gpaOrGrade": { "type": "string" },
+        "graduationYear": { "type": "integer" },
+        "englishProficiency": { "type": "string" },
+        "englishScore": { "type": "string" },
+        "workExperienceMonths": { "type": "integer" },
+        "intendedCourse": { "type": "string" },
+        "preferredDestinations": { "type": "array" },
+        "financialNeedSummary": { "type": "string" },
+        "fundingPreference": { "type": "string", "enum": ["FULL_ONLY", "FULL_OR_PARTIAL", "SELF_OR_PARTIAL"] },
+        "leadershipSummary": { "type": "string" },
+        "careerGoals": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetStudyLevel", "fundingPreference", "createdAt", "updatedAt"]
+    },
+    "TrackedApplication": {
+      "title": "TrackedApplication",
+      "description": "User-tracked application with pipeline status and notes.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "opportunityId": { "type": "string" },
+        "opportunityTitle": { "type": "string" },
+        "provider": { "type": "string" },
+        "country": { "type": "string" },
+        "deadlineNote": { "type": "string" },
+        "officialUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["RESEARCHING", "DRAFTING", "SUBMITTED", "INTERVIEW", "AWARDED", "REJECTED"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "opportunityId", "opportunityTitle", "status", "createdAt", "updatedAt"]
+    },
+    "MatchAssessment": {
+      "title": "MatchAssessment",
+      "description": "Gemini-evaluated eligibility match grounded strictly on an opportunity record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "opportunityId": { "type": "string" },
+        "opportunityTitle": { "type": "string" },
+        "provider": { "type": "string" },
+        "country": { "type": "string" },
+        "fundingCoverage": { "type": "string" },
+        "deadlineNote": { "type": "string" },
+        "officialUrl": { "type": "string" },
+        "verificationStatus": { "type": "string", "enum": ["VERIFIED", "NEEDS_REVIEW", "UNVERIFIED"] },
+        "cycleOpen": { "type": "boolean" },
+        "matchScore": { "type": "integer" },
+        "eligibilityStatus": { "type": "string", "enum": ["ELIGIBLE", "PARTIALLY_ELIGIBLE", "INELIGIBLE", "CHECK_OFFICIAL_PORTAL"] },
+        "whyQualified": { "type": "string" },
+        "eligibilitySummary": { "type": "string" },
+        "missingRequirements": { "type": "string" },
+        "confidenceLevel": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW_NEEDS_VERIFICATION"] },
+        "aiDisclaimer": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "opportunityId", "opportunityTitle", "matchScore", "eligibilityStatus",
+        "whyQualified", "eligibilitySummary", "missingRequirements", "confidenceLevel",
+        "aiDisclaimer", "verificationStatus", "cycleOpen", "createdAt", "updatedAt"
+      ]
+    },
+    "MotivationDraft": {
+      "title": "MotivationDraft",
+      "description": "Saved motivation letter or statement of purpose draft.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "opportunityId": { "type": "string" },
+        "title": { "type": "string" },
+        "targetProgram": { "type": "string" },
+        "tone": { "type": "string", "enum": ["ACADEMIC", "LEADERSHIP", "IMPACT_FOCUSED"] },
+        "promptNotes": { "type": "string" },
+        "content": { "type": "string" },
+        "wordCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "targetProgram", "tone", "content", "wordCount", "createdAt", "updatedAt"]
+    },
+    "CvProfile": {
+      "title": "CvProfile",
+      "description": "Structured academic CV record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "headline": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "linkedinUrl": { "type": "string" },
+        "summary": { "type": "string" },
+        "educationItems": { "type": "array" },
+        "experienceItems": { "type": "array" },
+        "skills": { "type": "array" },
+        "awards": { "type": "array" },
+        "languages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "DocumentRecord": {
+      "title": "DocumentRecord",
+      "description": "Metadata for an application document stored in the private on-device vault.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "docType": { "type": "string", "enum": ["TRANSCRIPT", "CV", "MOTIVATION_LETTER", "LANGUAGE_CERT", "ID_PASSPORT", "REFERENCE", "OTHER"] },
+        "originalName": { "type": "string" },
+        "storedFileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "docType", "originalName", "storedFileName", "mimeType", "sizeBytes", "createdAt", "updatedAt"]
+    },
+    "GameProgress": {
+      "title": "GameProgress",
+      "description": "Score tracking state for the GlobalPath Scholar Quest game.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "score": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "answeredChoiceIds": { "type": "array" },
+        "correctChoiceIds": { "type": "array" },
+        "discoveredSecretIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "score", "streak", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role marker documents (read-only for clients)."
+    },
+    "/opportunities/{opportunityId}": {
+      "schema": { "$ref": "#/entities/Opportunity" },
+      "description": "Shared verified opportunity directory (readable by signed-in users, writable by admins)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account metadata."
+    },
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student academic & financial profile."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/TrackedApplication" },
+      "description": "User's tracked applications."
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchAssessment" },
+      "description": "User's Gemini AI eligibility match assessments."
+    },
+    "/users/{userId}/drafts/{draftId}": {
+      "schema": { "$ref": "#/entities/MotivationDraft" },
+      "description": "User's saved motivation letter drafts."
+    },
+    "/users/{userId}/cv/{cvId}": {
+      "schema": { "$ref": "#/entities/CvProfile" },
+      "description": "User's structured CV profile."
+    },
+    "/users/{userId}/documents/{documentId}": {
+      "schema": { "$ref": "#/entities/DocumentRecord" },
+      "description": "User's document vault metadata."
+    },
+    "/users/{userId}/gameProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/GameProgress" },
+      "description": "User's Scholar Quest score, streak, correct choices, and discovered secrets."
+    }
+  }
+}

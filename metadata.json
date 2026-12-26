@@ -1,0 +1,6 @@
+{
+  "name": "GlobalPath",
+  "description": "International education and scholarship platform with verified opportunities, AI eligibility matching, application tracking, essay studio, and CV management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

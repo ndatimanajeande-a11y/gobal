@@ -1,0 +1,469 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email_verified == true && request.auth.token.email == 'ndatimanajeande@gmail.com')
+      );
+    }
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+    function isOptString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+    function isStringBounded(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+    function isStringListBounded(data, key, maxItems) {
+      return !(key in data) || (
+        data[key] is list &&
+        data[key].size() <= maxItems &&
+        (data[key].size() == 0 || data[key][0] is string)
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserAccount(data, userId) {
+      return data.userId == userId &&
+        isStringBounded(data.displayName, 1, 120) &&
+        isOptString(data, 'email', 160) &&
+        isOptString(data, 'photoUrl', 600) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidOpportunity(data) {
+      return isStringBounded(data.title, 3, 220) &&
+        isStringBounded(data.provider, 2, 180) &&
+        data.category in ['SCHOLARSHIP', 'UNIVERSITY', 'INTERNSHIP', 'FELLOWSHIP', 'JOB', 'DEVELOPMENT'] &&
+        data.studyLevel in ['UNDERGRADUATE', 'MASTERS', 'PHD', 'POSTDOC', 'PROFESSIONAL'] &&
+        data.fundingType in ['FULL', 'PARTIAL', 'TUITION_ONLY', 'STIPEND_ONLY', 'UNSPECIFIED'] &&
+        isStringBounded(data.fundingCoverage, 3, 1000) &&
+        isStringBounded(data.country, 2, 120) &&
+        isStringBounded(data.eligibleCountries, 2, 1000) &&
+        isStringBounded(data.fieldOfStudy, 2, 500) &&
+        isStringBounded(data.summary, 10, 2000) &&
+        isStringBounded(data.eligibilityCriteria, 5, 3000) &&
+        isStringBounded(data.requiredDocuments, 3, 1500) &&
+        isOptString(data, 'deadlineIso', 40) &&
+        isStringBounded(data.deadlineNote, 2, 500) &&
+        data.cycleOpen is bool &&
+        isStringBounded(data.officialUrl, 8, 600) &&
+        data.officialUrl.matches('^https?://.+') &&
+        data.verificationStatus in ['VERIFIED', 'NEEDS_REVIEW', 'UNVERIFIED'] &&
+        isStringBounded(data.lastVerifiedDate, 4, 40) &&
+        isOptString(data, 'verificationNotes', 1000) &&
+        isStringBounded(data.createdBy, 1, 128) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidStudentProfile(data, userId) {
+      return data.userId == userId &&
+        isOptString(data, 'nationality', 100) &&
+        isOptString(data, 'countryOfResidence', 100) &&
+        (!('age' in data) || (data.age is int && data.age >= 0 && data.age <= 120)) &&
+        isOptString(data, 'currentEducationLevel', 120) &&
+        data.targetStudyLevel in ['UNDERGRADUATE', 'MASTERS', 'PHD', 'POSTDOC', 'PROFESSIONAL'] &&
+        isOptString(data, 'highestQualification', 200) &&
+        isOptString(data, 'institutionName', 200) &&
+        isOptString(data, 'gpaOrGrade', 100) &&
+        (!('graduationYear' in data) || (data.graduationYear is int && data.graduationYear >= 0 && data.graduationYear <= 2040)) &&
+        isOptString(data, 'englishProficiency', 80) &&
+        isOptString(data, 'englishScore', 80) &&
+        (!('workExperienceMonths' in data) || (data.workExperienceMonths is int && data.workExperienceMonths >= 0 && data.workExperienceMonths <= 600)) &&
+        isOptString(data, 'intendedCourse', 220) &&
+        isStringListBounded(data, 'preferredDestinations', 15) &&
+        isOptString(data, 'financialNeedSummary', 1000) &&
+        data.fundingPreference in ['FULL_ONLY', 'FULL_OR_PARTIAL', 'SELF_OR_PARTIAL'] &&
+        isOptString(data, 'leadershipSummary', 1500) &&
+        isOptString(data, 'careerGoals', 1500) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTrackedApplication(data, userId) {
+      return data.userId == userId &&
+        isStringBounded(data.opportunityId, 1, 128) &&
+        isStringBounded(data.opportunityTitle, 1, 240) &&
+        isOptString(data, 'provider', 180) &&
+        isOptString(data, 'country', 120) &&
+        isOptString(data, 'deadlineNote', 500) &&
+        isOptString(data, 'officialUrl', 600) &&
+        data.status in ['RESEARCHING', 'DRAFTING', 'SUBMITTED', 'INTERVIEW', 'AWARDED', 'REJECTED'] &&
+        isOptString(data, 'notes', 2000) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMatchAssessment(data, userId) {
+      return data.userId == userId &&
+        isStringBounded(data.opportunityId, 1, 128) &&
+        isStringBounded(data.opportunityTitle, 1, 240) &&
+        isOptString(data, 'provider', 180) &&
+        isOptString(data, 'country', 120) &&
+        isOptString(data, 'fundingCoverage', 1000) &&
+        isOptString(data, 'deadlineNote', 500) &&
+        isOptString(data, 'officialUrl', 600) &&
+        data.verificationStatus in ['VERIFIED', 'NEEDS_REVIEW', 'UNVERIFIED'] &&
+        data.cycleOpen is bool &&
+        data.matchScore is int && data.matchScore >= 0 && data.matchScore <= 100 &&
+        data.eligibilityStatus in ['ELIGIBLE', 'PARTIALLY_ELIGIBLE', 'INELIGIBLE', 'CHECK_OFFICIAL_PORTAL'] &&
+        isStringBounded(data.whyQualified, 0, 2000) &&
+        isStringBounded(data.eligibilitySummary, 0, 2000) &&
+        isStringBounded(data.missingRequirements, 0, 2000) &&
+        data.confidenceLevel in ['HIGH', 'MEDIUM', 'LOW_NEEDS_VERIFICATION'] &&
+        isStringBounded(data.aiDisclaimer, 0, 1000) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMotivationDraft(data, userId) {
+      return data.userId == userId &&
+        isOptString(data, 'opportunityId', 128) &&
+        isStringBounded(data.title, 1, 260) &&
+        isStringBounded(data.targetProgram, 1, 220) &&
+        data.tone in ['ACADEMIC', 'LEADERSHIP', 'IMPACT_FOCUSED'] &&
+        isOptString(data, 'promptNotes', 2000) &&
+        isStringBounded(data.content, 1, 15000) &&
+        data.wordCount is int && data.wordCount >= 0 && data.wordCount <= 5000 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCvProfile(data, userId) {
+      return data.userId == userId &&
+        isOptString(data, 'headline', 200) &&
+        isOptString(data, 'phone', 60) &&
+        isOptString(data, 'location', 120) &&
+        isOptString(data, 'linkedinUrl', 250) &&
+        isOptString(data, 'summary', 2500) &&
+        (!('educationItems' in data) || (data.educationItems is list && data.educationItems.size() <= 15 && (data.educationItems.size() == 0 || data.educationItems[0] is map))) &&
+        (!('experienceItems' in data) || (data.experienceItems is list && data.experienceItems.size() <= 20 && (data.experienceItems.size() == 0 || data.experienceItems[0] is map))) &&
+        isStringListBounded(data, 'skills', 40) &&
+        isStringListBounded(data, 'awards', 25) &&
+        isStringListBounded(data, 'languages', 15) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDocumentRecord(data, userId) {
+      return data.userId == userId &&
+        isStringBounded(data.title, 1, 200) &&
+        data.docType in ['TRANSCRIPT', 'CV', 'MOTIVATION_LETTER', 'LANGUAGE_CERT', 'ID_PASSPORT', 'REFERENCE', 'OTHER'] &&
+        isStringBounded(data.originalName, 1, 240) &&
+        isStringBounded(data.storedFileName, 1, 200) &&
+        isStringBounded(data.mimeType, 1, 120) &&
+        data.sizeBytes is int && data.sizeBytes >= 0 && data.sizeBytes <= 20971520 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidGameProgress(data, userId) {
+      return data.userId == userId &&
+        data.score is int && data.score >= 0 && data.score <= 100000 &&
+        data.streak is int && data.streak >= 0 && data.streak <= 100 &&
+        isStringListBounded(data, 'answeredChoiceIds', 50) &&
+        isStringListBounded(data, 'correctChoiceIds', 50) &&
+        isStringListBounded(data, 'discoveredSecretIds', 20) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Admin markers (read-only to clients; provisioned server-side)
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+
+    // 2. Shared verified opportunity catalog
+    match /opportunities/{opportunityId} {
+      allow get: if isSignedIn() && isValidId(opportunityId);
+      allow list: if isSignedIn();
+
+      allow create: if isAdmin() &&
+        isValidId(opportunityId) &&
+        incoming().keys().hasAll([
+          'title', 'provider', 'category', 'studyLevel', 'fundingType', 'fundingCoverage',
+          'country', 'eligibleCountries', 'fieldOfStudy', 'summary', 'eligibilityCriteria',
+          'requiredDocuments', 'deadlineNote', 'cycleOpen', 'officialUrl',
+          'verificationStatus', 'lastVerifiedDate', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'title', 'provider', 'category', 'studyLevel', 'fundingType', 'fundingCoverage',
+          'country', 'eligibleCountries', 'fieldOfStudy', 'summary', 'eligibilityCriteria',
+          'requiredDocuments', 'deadlineIso', 'deadlineNote', 'cycleOpen', 'officialUrl',
+          'verificationStatus', 'lastVerifiedDate', 'verificationNotes', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().createdBy == request.auth.uid &&
+        isValidOpportunity(incoming());
+
+      allow update: if isValidOpportunity(incoming()) &&
+        isAdmin() &&
+        isValidId(opportunityId) &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'provider', 'category', 'studyLevel', 'fundingType', 'fundingCoverage',
+          'country', 'eligibleCountries', 'fieldOfStudy', 'summary', 'eligibilityCriteria',
+          'requiredDocuments', 'deadlineIso', 'deadlineNote', 'cycleOpen', 'officialUrl',
+          'verificationStatus', 'lastVerifiedDate', 'verificationNotes', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(opportunityId);
+    }
+
+    // 3. User private account & subcollections
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().keys().hasAll(['userId', 'displayName', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'email', 'photoUrl', 'createdAt', 'updatedAt']) &&
+        isValidUserAccount(incoming(), userId);
+
+      allow update: if isValidUserAccount(incoming(), userId) &&
+        isOwner(userId) &&
+        isValidId(userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoUrl', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Student Profile
+      match /profile/{profileId} {
+        allow get: if isOwner(userId) && isValidId(profileId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(profileId) &&
+          incoming().keys().hasAll(['userId', 'targetStudyLevel', 'fundingPreference', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'userId', 'nationality', 'countryOfResidence', 'age', 'currentEducationLevel',
+            'targetStudyLevel', 'highestQualification', 'institutionName', 'gpaOrGrade',
+            'graduationYear', 'englishProficiency', 'englishScore', 'workExperienceMonths',
+            'intendedCourse', 'preferredDestinations', 'financialNeedSummary',
+            'fundingPreference', 'leadershipSummary', 'careerGoals', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidStudentProfile(incoming(), userId);
+
+        allow update: if isValidStudentProfile(incoming(), userId) &&
+          isOwner(userId) &&
+          isValidId(profileId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'nationality', 'countryOfResidence', 'age', 'currentEducationLevel',
+            'targetStudyLevel', 'highestQualification', 'institutionName', 'gpaOrGrade',
+            'graduationYear', 'englishProficiency', 'englishScore', 'workExperienceMonths',
+            'intendedCourse', 'preferredDestinations', 'financialNeedSummary',
+            'fundingPreference', 'leadershipSummary', 'careerGoals', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(profileId);
+      }
+
+      // Tracked Applications
+      match /applications/{applicationId} {
+        allow get: if isOwner(userId) && isValidId(applicationId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(applicationId) &&
+          incoming().keys().hasAll(['userId', 'opportunityId', 'opportunityTitle', 'status', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'userId', 'opportunityId', 'opportunityTitle', 'provider', 'country',
+            'deadlineNote', 'officialUrl', 'status', 'notes', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidTrackedApplication(incoming(), userId);
+
+        allow update: if isValidTrackedApplication(incoming(), userId) &&
+          isOwner(userId) &&
+          isValidId(applicationId) &&
+          incoming().userId == existing().userId &&
+          incoming().opportunityId == existing().opportunityId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'opportunityTitle', 'provider', 'country', 'deadlineNote', 'officialUrl',
+            'status', 'notes', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(applicationId);
+      }
+
+      // AI Match Assessments
+      match /matches/{matchId} {
+        allow get: if isOwner(userId) && isValidId(matchId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(matchId) &&
+          incoming().keys().hasAll([
+            'userId', 'opportunityId', 'opportunityTitle', 'matchScore', 'eligibilityStatus',
+            'whyQualified', 'eligibilitySummary', 'missingRequirements', 'confidenceLevel',
+            'aiDisclaimer', 'verificationStatus', 'cycleOpen', 'createdAt', 'updatedAt'
+          ]) &&
+          incoming().keys().hasOnly([
+            'userId', 'opportunityId', 'opportunityTitle', 'provider', 'country',
+            'fundingCoverage', 'deadlineNote', 'officialUrl', 'verificationStatus',
+            'cycleOpen', 'matchScore', 'eligibilityStatus', 'whyQualified',
+            'eligibilitySummary', 'missingRequirements', 'confidenceLevel',
+            'aiDisclaimer', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidMatchAssessment(incoming(), userId);
+
+        allow update: if isValidMatchAssessment(incoming(), userId) &&
+          isOwner(userId) &&
+          isValidId(matchId) &&
+          incoming().userId == existing().userId &&
+          incoming().opportunityId == existing().opportunityId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'opportunityTitle', 'provider', 'country', 'fundingCoverage', 'deadlineNote',
+            'officialUrl', 'verificationStatus', 'cycleOpen', 'matchScore',
+            'eligibilityStatus', 'whyQualified', 'eligibilitySummary',
+            'missingRequirements', 'confidenceLevel', 'aiDisclaimer', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(matchId);
+      }
+
+      // Motivation Letter Drafts
+      match /drafts/{draftId} {
+        allow get: if isOwner(userId) && isValidId(draftId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(draftId) &&
+          incoming().keys().hasAll(['userId', 'title', 'targetProgram', 'tone', 'content', 'wordCount', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'userId', 'opportunityId', 'title', 'targetProgram', 'tone',
+            'promptNotes', 'content', 'wordCount', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidMotivationDraft(incoming(), userId);
+
+        allow update: if isValidMotivationDraft(incoming(), userId) &&
+          isOwner(userId) &&
+          isValidId(draftId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'opportunityId', 'title', 'targetProgram', 'tone',
+            'promptNotes', 'content', 'wordCount', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(draftId);
+      }
+
+      // CV Profile
+      match /cv/{cvId} {
+        allow get: if isOwner(userId) && isValidId(cvId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(cvId) &&
+          incoming().keys().hasAll(['userId', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'userId', 'headline', 'phone', 'location', 'linkedinUrl', 'summary',
+            'educationItems', 'experienceItems', 'skills', 'awards', 'languages',
+            'createdAt', 'updatedAt'
+          ]) &&
+          isValidCvProfile(incoming(), userId);
+
+        allow update: if isValidCvProfile(incoming(), userId) &&
+          isOwner(userId) &&
+          isValidId(cvId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'headline', 'phone', 'location', 'linkedinUrl', 'summary',
+            'educationItems', 'experienceItems', 'skills', 'awards', 'languages',
+            'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(cvId);
+      }
+
+      // Document Vault Metadata
+      match /documents/{documentId} {
+        allow get: if isOwner(userId) && isValidId(documentId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(documentId) &&
+          incoming().keys().hasAll(['userId', 'title', 'docType', 'originalName', 'storedFileName', 'mimeType', 'sizeBytes', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'userId', 'title', 'docType', 'originalName', 'storedFileName',
+            'mimeType', 'sizeBytes', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidDocumentRecord(incoming(), userId);
+
+        allow update: if isValidDocumentRecord(incoming(), userId) &&
+          isOwner(userId) &&
+          isValidId(documentId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'docType', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(documentId);
+      }
+
+      // Scholar Quest Score Tracking Progress
+      match /gameProgress/{progressId} {
+        allow get: if isOwner(userId) && isValidId(progressId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(progressId) &&
+          incoming().keys().hasAll(['userId', 'score', 'streak', 'createdAt', 'updatedAt']) &&
+          incoming().keys().hasOnly([
+            'userId', 'score', 'streak', 'answeredChoiceIds',
+            'correctChoiceIds', 'discoveredSecretIds', 'createdAt', 'updatedAt'
+          ]) &&
+          isValidGameProgress(incoming(), userId);
+
+        allow update: if isValidGameProgress(incoming(), userId) &&
+          isOwner(userId) &&
+          isValidId(progressId) &&
+          incoming().userId == existing().userId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'score', 'streak', 'answeredChoiceIds',
+            'correctChoiceIds', 'discoveredSecretIds', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(progressId);
+      }
+    }
+  }
+}

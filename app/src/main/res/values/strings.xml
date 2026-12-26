@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">GlobalPath</string>
+    <string name="tagline">Verified Global Opportunity Engine</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_directory">Directory</string>
+    <string name="nav_matcher">AI Match</string>
+    <string name="nav_tracker">Tracker</string>
+    <string name="nav_tools">Tools</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="official_portal">Official Portal</string>
+    <string name="cd_brand_logo">GlobalPath compass emblem</string>
+    <string name="cd_hero_banner">International university skyline with golden meridian arcs</string>
+    <string name="cd_auth_banner">Global scholarship pathways illustration</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_search">Search opportunities</string>
+    <string name="cd_clear">Clear text</string>
+    <string name="cd_verified">Official source verified</string>
+    <string name="cd_needs_review">Verify details on official portal</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_edit">Edit</string>
+    <string name="cd_add">Add</string>
+</resources>
