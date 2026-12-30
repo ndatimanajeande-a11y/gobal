@@ -1,0 +1,103 @@
+# GlobalPath
+
+**Discover opportunities. Prepare with confidence. Build your future.**
+
+GlobalPath is an early-stage, Android-first product designed to make education, scholarship, training and career pathways easier to discover and navigate. Its long-term ambition is to serve learners and early-career talent across countries, including people who have limited financial resources or professional connections.
+
+> **Project status:** Early Android MVP / prototype. The repository contains working application code and backend integrations, but GlobalPath is not yet a fully launched, independently validated global platform. Features, opportunity coverage, security, accessibility and release readiness still require testing and partner-supported validation.
+
+## The problem
+
+Potential students and early-career talent often have to search across disconnected websites, interpret different eligibility requirements, prepare repeated documents and manage deadlines without reliable guidance. People with limited access to advisers or established networks can face additional barriers.
+
+GlobalPath aims to bring discovery, preparation and application organisation into one guided experience.
+
+## What is in the current Android codebase
+
+The current application is built with Kotlin, Jetpack Compose and Firebase. The codebase includes:
+
+- Google sign-in and student profiles.
+- An opportunity directory with search and detail views.
+- A curated baseline catalogue of 11 opportunity records, alongside Firestore-backed records.
+- AI-assisted eligibility and opportunity matching.
+- Application tracking and saved match assessments.
+- An AI-assisted essay and motivation-letter studio.
+- CV/profile tools and a local document vault.
+- A contextual AI advisor chat.
+- ScholarQuest learning/game elements and a resources area.
+- An administrator interface for publishing and maintaining opportunity records.
+- Firestore security rules and a JavaScript rules-test suite.
+
+The baseline catalogue includes examples such as Erasmus Mundus, Chevening, DAAD EPOS, Gates Cambridge, the Mastercard Foundation Scholars ecosystem and other programmes. Inclusion in the catalogue is not a guarantee that a particular application cycle is open or that a user is eligible. Users must confirm current details on the provider's official website.
+
+## How it is intended to work
+
+1. **Create a profile:** provide education, nationality, destination, language and funding preferences.
+2. **Discover:** explore opportunities and open the provider's official source.
+3. **Assess:** use AI assistance to understand possible fit and identify information still needed.
+4. **Prepare:** organise documents, CV information and application drafts.
+5. **Track:** record progress and important application milestones.
+6. **Learn:** use resources and guided learning tools to build readiness.
+
+AI output is decision support, not an admission, visa, employment or scholarship decision. Eligibility, deadlines, funding and application requirements must be checked with the official provider.
+
+## Technology
+
+- Android: Kotlin, Jetpack Compose, AndroidX Navigation.
+- Identity: Firebase Authentication with Google sign-in.
+- Data: Cloud Firestore and Firestore Security Rules.
+- AI: Firebase AI Logic / Gemini integration.
+- Document handling: app-private local storage with Firestore document metadata.
+- Build: Gradle Kotlin DSL.
+
+The current repository is an Android application. A production website, iOS application, comprehensive country database and live external partner integrations are not yet demonstrated in this codebase.
+
+## Current limitations and priorities
+
+- Expand and maintain the opportunity catalogue across countries and opportunity types.
+- Add a transparent source-verification workflow, freshness indicators and correction/reporting process.
+- Validate AI matching against real eligibility cases and clearly communicate uncertainty.
+- Build a responsive web experience and plan an iOS implementation.
+- Develop structured courses, learning pathways and progress assessment.
+- Publish privacy, terms, safeguarding, accessibility and data-retention documentation.
+- Complete security, accessibility, performance and device testing.
+- Establish a measured pilot with real users before making impact claims.
+- Establish partner agreements and integrations only after scope, responsibilities and data-sharing terms are agreed.
+
+## Partnership opportunity
+
+GlobalPath is seeking collaborators to help validate and strengthen the product, particularly:
+
+- Universities and education institutions: pathway information, admissions guidance and pilot feedback.
+- Scholarship providers and foundations: accurate programme information and fair access.
+- Training providers and employers: skills pathways, apprenticeships, internships and entry-level opportunities.
+- Technology and implementation partners: web/mobile development, security, accessibility, AI evaluation and infrastructure.
+- Community organisations: outreach, learner support and pilot evaluation.
+
+A proposed first pilot is a small, supported cohort in Rwanda, with a target of up to 26 learners. This is a proposed pilot size, not a claim that 26 learners are already enrolled or that outcomes have been achieved.
+
+## What a pilot should measure
+
+- Learners onboarded and profile completion.
+- Opportunities discovered and official links opened.
+- Eligibility checks completed and corrections identified.
+- Applications started and submitted (self-reported or verified with consent).
+- Course completion and skills evidence.
+- Learner satisfaction, accessibility barriers and support needs.
+- Opportunity data accuracy and time since last verification.
+
+## Project links
+
+- Source code: [GitHub repository](https://github.com/ndatimanajeande-a11y/gobal)
+- Product partner brief: [docs/PARTNER_BRIEF.md](docs/PARTNER_BRIEF.md)
+- Development roadmap: [docs/ROADMAP.md](docs/ROADMAP.md)
+
+## Founder
+
+GlobalPath is founded by **Ndatimana Jean de Dieu**, a Rwanda-based aspiring social entrepreneur focused on widening access to education, skills development and employment pathways.
+
+## Invitation
+
+If your organisation works in education, scholarships, workforce development, youth opportunity or technology, we welcome a conversation about a practical pilot or collaboration.
+
+**GlobalPath: talent is everywhere. Opportunity should be easier to reach.**
