@@ -64,3 +64,12 @@ GlobalPath should not describe itself as a fully launched global platform until 
 4. Accessible and understandable user journeys.
 5. Documented pilot outcomes.
 6. Clear partner agreements and support responsibilities.
+
+
+## Academy course development
+
+- [x] Draft an eight-week AI in Education, Future of Work & Research masterclass curriculum.
+- [ ] Review the curriculum with educators, researchers and workforce practitioners.
+- [ ] Pilot the course with a small learner group and revise from feedback.
+- [ ] Build course pages, lesson access, learner progress, assignment submission and facilitator feedback into the product.
+- [ ] Define assessment moderation, privacy, safeguarding and certificate-verification rules before issuing certificates.
