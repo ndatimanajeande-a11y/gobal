@@ -163,9 +163,10 @@ We invite your organisation to review the prototype and discuss a focused pilot 
 
 **GlobalPath — talent is everywhere. Opportunity should be easier to reach.**
 
-
 ## Proposed GlobalPath Academy course
 
-GlobalPath has drafted an eight-week **Masterclass: AI in Education, Future of Work & Research**. The curriculum is intended to help learners build AI literacy, design responsible AI-supported learning, understand changing work and skills, and conduct basic evidence-based research. It includes weekly practice, assignments, a capstone and a learner portfolio.
+GlobalPath has drafted a 10-week **GlobalPath Leadership & AI Futures Lab: Masterclass in AI, Leadership, Education, Future of Work & Research**. It combines a leadership-accelerator approach, applied AI learning and a research lab. Learners build self-leadership and collaborative problem-solving skills, AI literacy and critical thinking, responsible AI practices, education innovation, future-of-work readiness, and evidence-based research skills. The programme culminates in a leadership capstone in which learners investigate a real problem, develop or test a practical response, and present their findings.
+
+The leadership approach is informed in part by the founder's learning experience as a graduate of the Aspire Leaders programme. GlobalPath is an independent initiative and does not claim affiliation, endorsement or certification by Aspire Leaders.
 
 The curriculum is a draft for expert review and pilot testing. Course delivery, learner progress tracking, assessment operations and any certificate process still need to be built and validated. It is not an accredited master's degree or university qualification. We welcome educators, researchers and workforce-development partners who can review the content and help test it responsibly.
