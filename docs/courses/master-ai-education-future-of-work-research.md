@@ -287,3 +287,10 @@ The three Zoom sessions, AI avatar, full workspace, expert review and certificat
 Learners who are interested in entrepreneurship, communication or digital careers may choose an AI marketing case for their practical assignment or capstone. Possible activities include audience research, customer or learner journey mapping, content strategy, search visibility, campaign planning, analytics interpretation and responsible use of generative AI for communication. The learner must explain the evidence behind their choices, check generated claims, respect privacy and disclose AI assistance.
 
 This is an optional application of the programme's AI, research and future-of-work outcomes; it does not replace the core curriculum. The founder's ongoing learning in AI marketing can inform practical examples and case studies, while the GlobalPath curriculum remains independently developed and should receive external subject-matter review.
+
+
+## Signature learning method: the GlobalPath RISE Framework
+
+The ten-unit pathway uses the proposed **RISE Framework**: **Recognise** a meaningful challenge, **Investigate** with evidence, **Strengthen** capability, **Experiment** with a solution, and **Explain and evaluate** impact. Learners revisit these stages throughout the course and demonstrate them in their capstone. See the [RISE framework, assessment rubric and validation plan](../RISE_FRAMEWORK.md).
+
+RISE is a working GlobalPath framework, not a claim of global first-use or proven superiority. Its wording, learning outcomes and assessment must be reviewed with learners and independent educators before GlobalPath makes strong distinctiveness or impact claims.
