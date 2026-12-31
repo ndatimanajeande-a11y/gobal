@@ -60,3 +60,25 @@ A learner should be assessed on their own understanding and decisions, not on ho
 The founder's reported experience in the Aspire Leaders programme helped inspire GlobalPath's focus on leadership development. GlobalPath should respect that influence while developing and evaluating its own learning design. Do not copy Aspire's materials, use its branding, imply partnership, or describe RISE as a replacement for or improvement over LAPA without a fair, evidence-based comparison.
 
 **RISE promise:** Recognise what matters. Investigate what is true. Strengthen your capabilities. Experiment with solutions. Explain and evaluate your impact.
+
+
+## Initial comparison: Aspire Leaders and LAPA
+
+A preliminary review of Aspire Institute's public programme pages shows meaningful overlap. Aspire's Leadership Accelerator Powered by AI (LAPA) is an eight-week programme combining applied AI, communication, collaboration, career readiness, leadership, peer learning and a practical capstone. Aspire describes an AI tutor, live masterclasses and real-world workplace scenarios. The Aspire Leaders Program also combines self-leadership, digital transformation/AI, community action, peer learning and career preparation.
+
+This means GlobalPath must **not** claim that combining AI and leadership, self-paced learning, live sessions, an AI tutor or a capstone is unique. Those elements already appear in Aspire's public programme descriptions.
+
+The stronger proposed GlobalPath distinction is the connection between:
+- a worldwide education, scholarship, training and employment opportunity-discovery platform;
+- a learner's individual strengths, constraints and chosen destination/pathway;
+- research and evidence verification about a real local problem;
+- practical learning that produces a portfolio and a tested project;
+- a next-step bridge from learning evidence to education, training, mentorship or work opportunities.
+
+That is a product-and-learning-system hypothesis, not yet a proven competitive advantage. It must be tested with learners and compared with other platforms and programmes. The current GlobalPath repository still needs implementation and pilot evidence for this end-to-end journey.
+
+Public comparison sources reviewed on 31 December 2026:
+- Aspire LAPA overview: https://www.aspireleaders.org/leadership-accelerator-powered-by-ai/
+- Aspire Leaders Program overview: https://www.aspireleaders.org/program/aspire-leaders-program/
+
+This is desk research, not a legal opinion, trademark clearance or exhaustive market analysis. Recheck programme pages before publication because offerings can change.
