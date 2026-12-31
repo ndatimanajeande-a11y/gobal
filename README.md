@@ -105,6 +105,6 @@ If your organisation works in education, scholarships, workforce development, yo
 
 ## GlobalPath Academy — new AI masterclass
 
-A proposed eight-week, self-directed learning programme has been added: **[Masterclass: AI in Education, Future of Work & Research](docs/courses/master-ai-education-future-of-work-research.md)**. It covers AI literacy, education and learning design, responsible AI, changing work and skills, AI-enabled professional practice, research methods, evidence analysis and a capstone project. It includes suggested assessments, a learner portfolio and open resource links.
+A proposed ten-week leadership and AI learning programme has been added: **[Masterclass: AI in Education, Future of Work & Research](docs/courses/master-ai-education-future-of-work-research.md)**. It combines self-leadership, human-centred problem solving, AI literacy, education and learning design, responsible AI, changing work and skills, AI-enabled professional practice, research methods, evidence analysis and a leadership capstone project. It is inspired in part by the founder's Aspire Leaders programme learning experience; GlobalPath is independent and does not claim Aspire affiliation or endorsement. It includes suggested assessments, a learner portfolio and open resource links.
 
 This is a proposed GlobalPath learning programme, not an accredited master's degree or university qualification. Course delivery, assessment operations and any certificate process require review and validation before being represented as live or accredited.
