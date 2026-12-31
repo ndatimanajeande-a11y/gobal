@@ -280,3 +280,10 @@ Use a clear consent notice for Zoom registration and recordings. Collect only ne
 - Honest certificate wording, identity verification and a public way to verify genuine certificates.
 
 The three Zoom sessions, AI avatar, full workspace, expert review and certificate verification are proposed capabilities until implemented and tested. A staged release should begin with a reliable self-paced course, a text-based lesson-aware AI tutor, a learner portfolio and assignment review. Add Zoom registration/recordings, community features, voice and avatar interaction, and certificate verification as the operational capacity becomes available.
+
+
+## Optional applied pathway: AI marketing and digital growth
+
+Learners who are interested in entrepreneurship, communication or digital careers may choose an AI marketing case for their practical assignment or capstone. Possible activities include audience research, customer or learner journey mapping, content strategy, search visibility, campaign planning, analytics interpretation and responsible use of generative AI for communication. The learner must explain the evidence behind their choices, check generated claims, respect privacy and disclose AI assistance.
+
+This is an optional application of the programme's AI, research and future-of-work outcomes; it does not replace the core curriculum. The founder's ongoing learning in AI marketing can inform practical examples and case studies, while the GlobalPath curriculum remains independently developed and should receive external subject-matter review.
