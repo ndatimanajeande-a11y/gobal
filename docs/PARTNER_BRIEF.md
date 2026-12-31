@@ -175,3 +175,12 @@ The curriculum is a draft for expert review and pilot testing. Course delivery, 
 ### Proposed self-paced learning and AI tutor experience
 
 The intended product journey is Discover → Enrol → Learn → Ask the AI tutor → Practise → Submit a written capstone → Human review → Present → Certificate. The AI avatar/video tutor is a proposed feature, not a completed capability. A text-based, lesson-aware tutor is a practical first release; voice, animated avatar and timestamp-aware video questions can follow after privacy, accessibility, cost and quality testing. AI should support learning, not independently grade the final project or issue credentials.
+
+
+### Live learning and premium learner experience
+
+GlobalPath proposes a self-paced programme supported by three live Zoom masterclasses: (1) Welcome, orientation and pathway planning at onboarding; (2) AI, leadership and research in practice around the midpoint; and (3) a capstone showcase and graduation after assessment. Live attendance is optional; recordings, captions, summaries and asynchronous alternatives should support learners who cannot attend.
+
+The proposed learner workspace brings together course progress, a lesson-aware AI tutor, assignments and portfolio, community discussion and peer feedback, Zoom event registration and recordings, human assessment feedback, and certificate eligibility. The AI avatar, live sessions, workspace integrations and certificate verification are planned capabilities until built and tested.
+
+GlobalPath's premium positioning means high-quality instruction, practical portfolio outcomes, expert-reviewed rubrics, accessible delivery, human feedback and a trustworthy completion process. It does not mean an accredited degree. The programme is independently developed and does not copy or claim affiliation with other schools or providers.
