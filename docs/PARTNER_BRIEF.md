@@ -162,3 +162,10 @@ We invite your organisation to review the prototype and discuss a focused pilot 
 **GitHub:** https://github.com/ndatimanajeande-a11y/gobal
 
 **GlobalPath — talent is everywhere. Opportunity should be easier to reach.**
+
+
+## Proposed GlobalPath Academy course
+
+GlobalPath has drafted an eight-week **Masterclass: AI in Education, Future of Work & Research**. The curriculum is intended to help learners build AI literacy, design responsible AI-supported learning, understand changing work and skills, and conduct basic evidence-based research. It includes weekly practice, assignments, a capstone and a learner portfolio.
+
+The curriculum is a draft for expert review and pilot testing. Course delivery, learner progress tracking, assessment operations and any certificate process still need to be built and validated. It is not an accredited master's degree or university qualification. We welcome educators, researchers and workforce-development partners who can review the content and help test it responsibly.
