@@ -165,8 +165,13 @@ We invite your organisation to review the prototype and discuss a focused pilot 
 
 ## Proposed GlobalPath Academy course
 
-GlobalPath has drafted a 10-week **GlobalPath Leadership & AI Futures Lab: Masterclass in AI, Leadership, Education, Future of Work & Research**. It combines a leadership-accelerator approach, applied AI learning and a research lab. Learners build self-leadership and collaborative problem-solving skills, AI literacy and critical thinking, responsible AI practices, education innovation, future-of-work readiness, and evidence-based research skills. The programme culminates in a leadership capstone in which learners investigate a real problem, develop or test a practical response, and present their findings.
+GlobalPath has drafted a **self-paced, ten-unit GlobalPath Leadership & AI Futures Lab: Masterclass in AI, Leadership, Education, Future of Work & Research**. Ten weeks is a suggested learning pathway, not a fixed calendar: learners choose their start date, pace, study sessions and when to revisit lessons. The proposed experience combines concise video lessons, transcripts, practical activities, knowledge checks and an interactive AI learning companion that can explain the current lesson, answer questions and guide practice. Learners finish by submitting a substantial written research or innovation project, with a short presentation or reviewer Q&A where feasible. A GlobalPath certificate of completion is proposed for learners who pass the published assessments and human-reviewed capstone; it is not an attendance certificate.
 
 The leadership approach is informed in part by the founder's learning experience as a graduate of the Aspire Leaders programme. GlobalPath is an independent initiative and does not claim affiliation, endorsement or certification by Aspire Leaders.
 
 The curriculum is a draft for expert review and pilot testing. Course delivery, learner progress tracking, assessment operations and any certificate process still need to be built and validated. It is not an accredited master's degree or university qualification. We welcome educators, researchers and workforce-development partners who can review the content and help test it responsibly.
+
+
+### Proposed self-paced learning and AI tutor experience
+
+The intended product journey is Discover → Enrol → Learn → Ask the AI tutor → Practise → Submit a written capstone → Human review → Present → Certificate. The AI avatar/video tutor is a proposed feature, not a completed capability. A text-based, lesson-aware tutor is a practical first release; voice, animated avatar and timestamp-aware video questions can follow after privacy, accessibility, cost and quality testing. AI should support learning, not independently grade the final project or issue credentials.
