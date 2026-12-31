@@ -2,12 +2,12 @@
 # GlobalPath Leadership & AI Futures Lab
 # Masterclass: AI, Leadership, Education, Future of Work & Research
 
-**Programme type:** Open, self-directed learning masterclass  
-**Suggested duration:** 10 weeks
-**Learning model:** Leadership accelerator + applied AI studio + research lab  
+**Programme type:** Open, self-paced learning masterclass  
+**Suggested learning time:** 10-week pathway; learners choose their own pace and start date  
+**Learning model:** Leadership accelerator + applied AI studio + research lab + interactive AI learning companion  
 **Level:** Introductory to intermediate, with an optional advanced research project  
-**Access model:** Designed for free access; learners need a phone or computer and an internet connection when using external tools.  
-**Credential status:** This is a GlobalPath learning programme proposal. It is not an accredited master's degree, university qualification or professional licence. Any certificate should only be issued after GlobalPath establishes and documents a fair assessment and verification process.
+**Access model:** Designed for free access; mobile-friendly and low-bandwidth materials should be prioritised. Internet access is needed for online AI/video features.  
+**Credential status:** Proposed GlobalPath certificate of completion, awarded only after required learning activities and the capstone pass the published assessment standard. It is not an accredited master's degree, university qualification or professional licence.
 
 ## Programme purpose
 
@@ -36,6 +36,37 @@ By the end, learners should be able to:
 - Practise self-leadership, collaboration, ethical decision-making and clear communication.
 - Frame a real-world challenge, engage stakeholders and develop a testable solution.
 - Present a practical project with a portfolio of work and a reflection on limitations.
+
+## How self-paced learning works
+
+The ten weeks are a recommended sequence of learning units, not a calendar schedule. There are no fixed weekly start dates or mandatory live classes. Learners can enrol when ready, study in short sessions, pause and resume, revisit earlier lessons, and progress when they demonstrate understanding. Each unit should include:
+
+1. A short orientation explaining what the learner will be able to do.
+2. A concise video or narrated explanation, with transcript and captions.
+3. A readable lesson with examples, diagrams and key terms.
+4. An interactive AI companion that understands the current lesson context.
+5. A practical activity, reflection or case study.
+6. A knowledge check with explanations for correct and incorrect answers.
+7. A downloadable or saveable assignment and clear completion criteria.
+
+Learners should be able to use the course without the AI avatar. Provide transcripts, text explanations and downloadable materials for low bandwidth, accessibility and continuity.
+
+## Interactive AI learning companion and video experience
+
+The intended experience is a friendly AI tutor/avatar available within each lesson page. When a learner opens a lesson, the companion can introduce the topic and invite questions. The learner can type or, where supported and consented to, speak a question. The assistant should:
+
+- Answer questions about the current lesson and explain concepts in simpler language.
+- Give examples relevant to the learner's country, interests or experience without stereotyping.
+- Explain a difficult paragraph, diagram or video segment and offer a step-by-step walkthrough.
+- Ask Socratic follow-up questions rather than always giving the answer.
+- Generate practice questions, flashcards, scenarios and revision summaries.
+- Refer to the lesson section or video timestamp it is explaining, where that metadata exists.
+- Check understanding and suggest what to review next.
+- Clearly distinguish course material, sourced facts and AI-generated suggestions.
+
+**Important product behaviour:** the AI should receive only the relevant lesson text, learning objectives, transcript and permitted page context. It should not silently read private learner data or unrelated pages. It must not invent citations, claim to have watched a video when no transcript or video context is available, or make high-stakes decisions about a learner. Learners should be able to report a poor answer and continue learning without AI.
+
+The avatar is a proposed feature, not a capability that should be represented as already implemented. A practical first version can use a text-based lesson-aware tutor, then add voice interaction, animated avatar and timestamp-aware video Q&A after testing accessibility, cost, privacy and reliability.
 
 ## Ten-week leadership and learning pathway
 
@@ -95,6 +126,23 @@ By the end, learners should be able to:
 
 **Final submission:** A project report or working artefact, evidence of the process, references, ethical reflection, limitations, a short presentation and a personal leadership reflection.
 
+## Final written project and presentation
+
+Every learner completes a substantial written capstone. The learner chooses a real, appropriately scoped problem connected to AI, education, leadership, future of work or research. The submission should normally contain:
+
+1. **Title and abstract:** a concise description of the issue, approach and main result.
+2. **Problem statement and context:** who is affected and why the issue matters.
+3. **Research question and objectives:** focused questions that can realistically be explored.
+4. **Literature and evidence review:** credible sources, with accurate citations.
+5. **Method and ethics:** how information was gathered or the solution was designed; consent, privacy and limitations.
+6. **Findings and analysis:** what the evidence shows, including uncertainty and alternative explanations.
+7. **Proposed solution or intervention:** a prototype, learning resource, workflow, policy or practical plan.
+8. **Evaluation:** how the learner tested the idea or how it could be tested, with measurable indicators.
+9. **Conclusion and recommendations:** what should happen next.
+10. **References and appendices:** source list, instruments, relevant artefacts and an AI-use disclosure.
+
+Learners submit the report in writing through the platform. A short recorded or live presentation and question-and-answer review can be added where feasible. The learner must be able to explain their own work and respond to questions. AI may support brainstorming, outlining, editing or analysis, but learners remain responsible for accuracy, originality, disclosure and every submitted claim. Do not require learners to collect human-subject data; a public-data, literature-based or prototype project is an acceptable route.
+
 ## Assessment framework
 
 | Component | Weight |
@@ -105,7 +153,19 @@ By the end, learners should be able to:
 | Peer feedback and responsible-use reflection | 10% |
 | **Total** | **100%** |
 
-Suggested completion standard: 70%, with all required ethical and source-verification elements completed. Assess both the quality of the work and the learner's ability to explain decisions, collaborate, respond to feedback and acknowledge limitations. Learners should receive formative feedback and a chance to revise work. A score alone should not be treated as proof of professional competence.
+Suggested completion standard: 70%, with all required ethical and source-verification elements completed. Learners can complete units at their own pace. Knowledge checks may be retried after feedback; assessed assignments should include clear rubrics and at least one opportunity to revise. The capstone must be assessed by a trained human reviewer against a published rubric. Assess the quality of the work and the learner's ability to explain decisions, use evidence, respond to feedback and acknowledge limitations. A score alone is not proof of professional competence.
+
+### Proposed certificate requirements
+
+A learner becomes eligible for a **GlobalPath Leadership & AI Futures Lab — Certificate of Completion** only after they:
+
+- Complete all ten learning units and required knowledge checks.
+- Submit the required portfolio and applied assignments.
+- Submit a complete written capstone project with references and AI-use disclosure.
+- Meet the published overall pass mark and capstone minimum.
+- Complete an authorship and learning reflection and, where practical, a short project presentation or reviewer Q&A.
+
+The certificate should state the learner's name, programme title, completion date, learning outcomes, assessment basis and a unique verification ID or QR code linked to a GlobalPath verification page. GlobalPath must maintain a secure certificate register and a correction/revocation process. Do not issue a certificate merely for attendance or course access, and do not describe it as accredited or equivalent to a university degree. Until assessment and verification are operational and tested, describe the certificate as planned rather than available.
 
 ## Learning resources
 
@@ -158,3 +218,14 @@ Before describing this programme as a delivered course, GlobalPath should:
 This is not just a tool-training course. It combines **leadership + AI literacy + education + work + research + community problem-solving**. Learners practise leading themselves, understanding people and systems, checking evidence, using AI responsibly and building a solution that can be tested. The aim is to help learners move from consuming information to creating useful, ethical and measurable impact.
 
 **GlobalPath Academy:** Lead with purpose. Use AI wisely. Research with integrity. Build solutions that matter.
+
+
+## Recommended learning platform framework
+
+Build the experience around a clear learner journey:
+
+**Discover → Enrol → Orient → Learn → Ask → Practise → Reflect → Submit → Review → Present → Earn certificate.**
+
+The learner dashboard should show current unit, progress, saved notes, completed activities, feedback, next recommended step and capstone status. Each lesson page should keep the lesson content, video/transcript, AI tutor, activity and progress indicator together, while allowing the learner to hide or disable the avatar.
+
+A first release should prioritise the course structure, responsive lesson pages, text-based context-aware AI tutor, quizzes, assignment submission and human-reviewed capstone. Later releases can add voice/avatar video interaction, timestamp-aware questions, peer review, richer analytics and automated certificate verification. Do not let AI alone grade the final research project or issue certificates.
