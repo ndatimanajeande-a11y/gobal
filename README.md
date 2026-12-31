@@ -12,6 +12,28 @@ Potential students and early-career talent often have to search across disconnec
 
 GlobalPath aims to bring discovery, preparation and application organisation into one guided experience.
 
+## The first product focus: GlobalPath Access
+
+GlobalPath's long-term vision is broad: connect people to education, resources, networks and opportunities worldwide. Its first product must solve a much more specific problem.
+
+**GlobalPath Access helps financially constrained students identify and navigate affordable routes into higher education.**
+
+A student may discover a university or scholarship but still be unable to apply because of application fees, other upfront costs or unclear fee-waiver processes. GlobalPath Access is designed to help students understand the real cost of applying, find official fee-waiver and fee-free routes, prepare truthful requests and track application steps.
+
+The first validation market is Rwanda. The product architecture can support expansion, but GlobalPath does not claim comprehensive global coverage today.
+
+The initial workflow is:
+1. Create a learner profile with education goals and affordability constraints.
+2. Discover relevant study pathways with official provider links.
+3. Understand known application costs and clearly label unknown costs.
+4. Check official fee-waiver, fee-free and legitimate support routes.
+5. Prepare a request using the provider's actual process.
+6. Track documents, deadlines, requests and application progress.
+
+GlobalPath does not guarantee waivers, scholarships or admissions, and does not promise to pay application fees. Any future application-access fund would require committed funding, transparent eligibility rules and proper financial governance.
+
+Read the [GlobalPath Access strategy](docs/GLOBALPATH_ACCESS_STRATEGY.md) for the problem definition, MVP scope, validation plan, differentiation hypothesis, business model and success measures.
+
 ## What is in the current Android codebase
 
 The current application is built with Kotlin, Jetpack Compose and Firebase. The codebase includes:
@@ -63,6 +85,7 @@ The current repository is an Android application. A production website, iOS appl
 - Complete security, accessibility, performance and device testing.
 - Establish a measured pilot with real users before making impact claims.
 - Establish partner agreements and integrations only after scope, responsibilities and data-sharing terms are agreed.
+- Validate the application-cost and fee-waiver workflow with students and institutions before claiming that it is a differentiated or proven solution.
 
 ## Partnership opportunity
 
@@ -85,10 +108,13 @@ A proposed first pilot is a small, supported cohort in Rwanda, with a target of 
 - Course completion and skills evidence.
 - Learner satisfaction, accessibility barriers and support needs.
 - Opportunity data accuracy and time since last verification.
+- Fee-waiver requests prepared and submitted.
+- Verified application costs avoided or support secured.
 
 ## Project links
 
 - Source code: [GitHub repository](https://github.com/ndatimanajeande-a11y/gobal)
+- [GlobalPath Access strategy](docs/GLOBALPATH_ACCESS_STRATEGY.md)
 - Product partner brief: [docs/PARTNER_BRIEF.md](docs/PARTNER_BRIEF.md)
 - Development roadmap: [docs/ROADMAP.md](docs/ROADMAP.md)
 
@@ -102,13 +128,11 @@ If your organisation works in education, scholarships, workforce development, yo
 
 **GlobalPath: talent is everywhere. Opportunity should be easier to reach.**
 
-
 ## GlobalPath Academy — new AI masterclass
 
 A proposed ten-week leadership and AI learning programme has been added: **[Masterclass: AI in Education, Future of Work & Research](docs/courses/master-ai-education-future-of-work-research.md)**. It combines self-leadership, human-centred problem solving, AI literacy, education and learning design, responsible AI, changing work and skills, AI-enabled professional practice, research methods, evidence analysis and a leadership capstone project. It is inspired in part by the founder's Aspire Leaders programme learning experience; GlobalPath is independent and does not claim Aspire affiliation or endorsement. It includes suggested assessments, a learner portfolio and open resource links.
 
 This is a proposed GlobalPath learning programme, not an accredited master's degree or university qualification. Course delivery, assessment operations and any certificate process require review and validation before being represented as live or accredited.
-
 
 ### GlobalPath Academy — self-paced, AI-supported learning
 
@@ -117,7 +141,6 @@ The Academy programme is designed as a self-paced ten-unit pathway with a propos
 - [Full course curriculum](docs/courses/master-ai-education-future-of-work-research.md)
 - [Academy learner experience blueprint](docs/ACADEMY_LEARNER_EXPERIENCE.md)
 - [Partner brief](docs/PARTNER_BRIEF.md)
-
 
 ### GlobalPath's proposed signature method: RISE
 
