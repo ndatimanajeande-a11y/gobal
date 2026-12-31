@@ -68,7 +68,7 @@ GlobalPath should not describe itself as a fully launched global platform until 
 
 ## Academy course development
 
-- [x] Draft an eight-week AI in Education, Future of Work & Research masterclass curriculum.
+- [x] Draft a ten-week leadership and AI masterclass covering education, future of work and research.
 - [ ] Review the curriculum with educators, researchers and workforce practitioners.
 - [ ] Pilot the course with a small learner group and revise from feedback.
 - [ ] Build course pages, lesson access, learner progress, assignment submission and facilitator feedback into the product.
