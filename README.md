@@ -117,3 +117,12 @@ The Academy programme is designed as a self-paced ten-unit pathway with a propos
 - [Full course curriculum](docs/courses/master-ai-education-future-of-work-research.md)
 - [Academy learner experience blueprint](docs/ACADEMY_LEARNER_EXPERIENCE.md)
 - [Partner brief](docs/PARTNER_BRIEF.md)
+
+
+### GlobalPath's proposed signature method: RISE
+
+GlobalPath Academy is developing the **RISE Framework**: Recognise a meaningful challenge, Investigate with evidence, Strengthen capability, Experiment with a solution, and Explain and evaluate impact. It connects leadership, AI literacy, research and practical problem-solving in a learner portfolio and capstone.
+
+- [GlobalPath RISE Framework](docs/RISE_FRAMEWORK.md)
+
+RISE is a proposed working framework. Its distinctiveness, name clearance and learning outcomes still need independent comparison, review and pilot evidence.
