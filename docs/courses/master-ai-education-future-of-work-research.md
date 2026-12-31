@@ -229,3 +229,54 @@ Build the experience around a clear learner journey:
 The learner dashboard should show current unit, progress, saved notes, completed activities, feedback, next recommended step and capstone status. Each lesson page should keep the lesson content, video/transcript, AI tutor, activity and progress indicator together, while allowing the learner to hide or disable the avatar.
 
 A first release should prioritise the course structure, responsive lesson pages, text-based context-aware AI tutor, quizzes, assignment submission and human-reviewed capstone. Later releases can add voice/avatar video interaction, timestamp-aware questions, peer review, richer analytics and automated certificate verification. Do not let AI alone grade the final research project or issue certificates.
+
+
+## Live Zoom masterclasses and learner community
+
+The programme is self-paced, but learners should not have to learn alone. GlobalPath proposes three live Zoom masterclasses as optional, high-value community touchpoints. The recordings, accessible summaries, slides and follow-up activities should be added to the learner workspace for those who cannot attend.
+
+### Masterclass 1 — Welcome, orientation and pathway planning
+**When:** At onboarding, with repeat sessions for new learners.  
+**Purpose:** Welcome learners, explain the course and assessment rules, demonstrate the learning workspace and AI tutor, help learners set goals, and answer questions about how to succeed.  
+**Learner outcome:** A personal learning plan, a clear understanding of the capstone and a completed workspace orientation.
+
+### Masterclass 2 — AI, leadership and research in practice
+**When:** Around the midpoint of the ten-unit pathway.  
+**Purpose:** A live demonstration and interactive workshop covering a real AI use case, responsible leadership, research questions, source evaluation and project design. Include breakout discussions or small-group case exercises where the host account supports them.  
+**Learner outcome:** A refined problem statement, research question and capstone plan.
+
+### Masterclass 3 — Capstone showcase and graduation
+**When:** After capstone submission and assessment.  
+**Purpose:** Learners who meet the presentation criteria share their projects, explain their evidence and limitations, receive feedback and celebrate completion. Learners who are not ready receive a clear revision pathway rather than being excluded from support.  
+**Learner outcome:** A presentation-ready project, feedback and a documented next-step plan.
+
+Attendance at live sessions should not be mandatory for course completion. Offer equivalent recordings, written resources, asynchronous questions and alternative project presentation arrangements. Do not promise a live session schedule until hosts, dates, capacity and Zoom access have been confirmed.
+
+## GlobalPath learner workspace
+
+The workspace should be the learner's home throughout the programme, not just a discussion forum. It should bring together:
+
+- **My learning:** unit map, lesson progress, resume-learning action and completion criteria.
+- **AI tutor:** lesson-aware chat, optional voice/avatar mode, cited course references and report-answer feedback.
+- **My portfolio:** assignments, saved notes, project drafts, feedback and final capstone.
+- **Community:** cohort introductions, topic discussions, peer feedback and learner showcase, with moderation and safeguarding.
+- **Live events:** Zoom masterclass descriptions, registration links, calendar details, recordings and follow-up tasks.
+- **My progress:** learning goals, quiz attempts, rubric feedback, outstanding revisions and certificate eligibility.
+- **Help and accessibility:** transcripts, captions, downloadable low-bandwidth materials, language support and a way to request assistance.
+
+The learner journey is: Register → Orientation → Set goals → Learn at own pace → Ask AI tutor → Practise → Join live masterclasses when possible → Submit written capstone → Receive human feedback → Revise if needed → Present/showcase → Certificate review.
+
+Use a clear consent notice for Zoom registration and recordings. Collect only necessary learner information, explain who can see it and how long it is retained, and provide a non-recorded or asynchronous participation route where feasible. Keep learner work private by default; sharing in a showcase must be opt-in.
+
+## Premium-quality design principles
+
+“Premium” should describe the quality of the learning experience, not a claim of accreditation or an expensive fee. GlobalPath should aim for:
+- Clear learning outcomes and transparent completion criteria for every unit.
+- Practical deliverables that accumulate into a useful professional and research portfolio.
+- Expert-reviewed lessons and assessment rubrics.
+- Fast, accessible, mobile-first pages and downloadable resources.
+- Timely human feedback and a clear resubmission route.
+- A supportive community, live masterclasses and a responsive AI tutor.
+- Honest certificate wording, identity verification and a public way to verify genuine certificates.
+
+The three Zoom sessions, AI avatar, full workspace, expert review and certificate verification are proposed capabilities until implemented and tested. A staged release should begin with a reliable self-paced course, a text-based lesson-aware AI tutor, a learner portfolio and assignment review. Add Zoom registration/recordings, community features, voice and avatar interaction, and certificate verification as the operational capacity becomes available.
