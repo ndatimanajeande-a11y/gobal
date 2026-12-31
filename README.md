@@ -108,3 +108,12 @@ If your organisation works in education, scholarships, workforce development, yo
 A proposed ten-week leadership and AI learning programme has been added: **[Masterclass: AI in Education, Future of Work & Research](docs/courses/master-ai-education-future-of-work-research.md)**. It combines self-leadership, human-centred problem solving, AI literacy, education and learning design, responsible AI, changing work and skills, AI-enabled professional practice, research methods, evidence analysis and a leadership capstone project. It is inspired in part by the founder's Aspire Leaders programme learning experience; GlobalPath is independent and does not claim Aspire affiliation or endorsement. It includes suggested assessments, a learner portfolio and open resource links.
 
 This is a proposed GlobalPath learning programme, not an accredited master's degree or university qualification. Course delivery, assessment operations and any certificate process require review and validation before being represented as live or accredited.
+
+
+### GlobalPath Academy — self-paced, AI-supported learning
+
+The Academy programme is designed as a self-paced ten-unit pathway with a proposed lesson-aware AI learning companion, practical assignments, a written capstone, human assessment and a GlobalPath certificate of completion for learners who meet published criteria. Three optional live Zoom masterclasses are proposed: onboarding and orientation; an AI, leadership and research workshop; and a capstone showcase. The learner workspace blueprint describes the planned dashboard, portfolio, community, live events, privacy safeguards and staged implementation. These are product proposals, not claims that the features are already live.
+
+- [Full course curriculum](docs/courses/master-ai-education-future-of-work-research.md)
+- [Academy learner experience blueprint](docs/ACADEMY_LEARNER_EXPERIENCE.md)
+- [Partner brief](docs/PARTNER_BRIEF.md)
